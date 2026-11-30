@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>As 3 melhores propostas – Soluções NISAR</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <h1>Parte H – As três melhores propostas</h1>
+  <p class="sub">Selecionadas pelo melhor equilíbrio entre impacto, originalidade, qualidade científica e viabilidade, de acordo com o <a href="comparacao.html">ranking ponderado</a>.</p>
+
+  <section class="cartao destaque" id="p2">
+    <span class="selo ok">1º lugar · 4,58</span>
+    <h2 style="margin-top:.4rem">🌊 SAR FloodWatch</h2>
+    <dl class="ficha">
+      <dt>1. Nome</dt><dd>SAR FloodWatch – monitoramento de inundações com radar</dd>
+      <dt>2. Problema central</dt><dd>Saber onde a água está, quanto ela avançou e quem está exposto, mesmo com nuvens e à noite.</dd>
+      <dt>3. Justificativa</dt><dd>Problema bem definido, aplicação social clara e demonstração visual imediata. O método (limiar de retroespalhamento + diferença entre datas) é reproduzível em 48 h.</dd>
+      <dt>4. Diferencial</dt><dd>Banda L detecta água sob a vegetação (dupla reflexão), essencial no Pantanal, e o app separa “água aberta” de “possível mata alagada” com aviso de incerteza.</dd>
+      <dt>5. MVP</dt><dd>Mapa antes/depois com controle deslizante, área inundada em km² e %, estimativa de população exposta, histograma com limiar ajustável, página de metodologia e limitações. <a href="floodwatch.html">Ver demonstração</a>.</dd>
+      <dt>6. Tecnologias</dt><dd>Python (rasterio, xarray, scikit-image, GeoPandas), Streamlit ou site estático com Leaflet, Plotly.</dd>
+      <dt>7. Fontes de dados</dt><dd>NISAR L2 GCOV (ASF DAAC); alternativas Sentinel-1 RTC e OPERA DSWx-S1; Copernicus DEM; IBGE Censo 2022 / WorldPop; OpenStreetMap; cota do Rio Paraguai em Ladário.</dd>
+      <dt>8. Região</dt><dd>Pantanal – Rio Paraguai entre Cáceres (MT) e Corumbá/Ladário (MS). Plano B: Rio Grande do Sul, maio de 2024 (Sentinel-1).</dd>
+      <dt>9. Resultados esperados</dt><dd>Mapa de água em duas datas, área nova inundada, % de variação e lista de localidades expostas. <i>Resultado esperado, ainda não obtido com dados reais.</i></dd>
+      <dt>10. Riscos</dt><dd>Falta de cenas NISAR comparáveis; vento e vegetação alterando o sinal; arquivos grandes.</dd>
+      <dt>11. Como demonstrar</dt><dd>Arrastar o controle entre seca e cheia, mostrar o número de km² mudando ao ajustar o limiar e explicar por que a mata alagada fica clara.</dd>
+      <dt>12. Continuidade</dt><dd>Série temporal automática, novas bacias, alertas para a Defesa Civil e integração com dados de rios da ANA.</dd>
+    </dl>
+  </section>
+
+  <section class="cartao" id="p1" style="margin-top:1rem">
+    <span class="selo">2º lugar · 4,30</span>
+    <h2 style="margin-top:.4rem">🌳 ForestPulse SAR</h2>
+    <dl class="ficha">
+      <dt>1. Nome</dt><dd>ForestPulse SAR – monitoramento de mudanças florestais</dd>
+      <dt>2. Problema central</dt><dd>Desmatamento escondido por nuvens na estação chuvosa amazônica.</dd>
+      <dt>3. Justificativa</dt><dd>Impacto ambiental máximo e boa adequação ao desafio; banda L é sensível à estrutura da floresta.</dd>
+      <dt>4. Diferencial</dt><dd>Indicador de confiança por polígono e validação cruzada com DETER/PRODES.</dd>
+      <dt>5. MVP</dt><dd>Mapa de razão HV entre duas datas em um município, área com queda persistente, sobreposição com alertas DETER.</dd>
+      <dt>6. Tecnologias</dt><dd>Python, xarray, rasterio, GeoPandas, Streamlit + Folium.</dd>
+      <dt>7. Fontes de dados</dt><dd>NISAR GCOV; Sentinel-1 RTC; mosaicos ALOS-2 PALSAR-2 (JAXA); DETER/PRODES (INPE TerraBrasilis); MapBiomas Alerta; Sentinel-2.</dd>
+      <dt>8. Região</dt><dd>Arco do desmatamento – ex.: Lábrea (AM) ou Porto Velho (RO).</dd>
+      <dt>9. Resultados esperados</dt><dd>Polígonos de mudança com área e grau de concordância com alertas independentes. <i>Resultado esperado.</i></dd>
+      <dt>10. Riscos</dt><dd>Confusão com umidade e sazonalidade; poucas datas NISAR.</dd>
+      <dt>11. Como demonstrar</dt><dd>Mostrar um polígono que aparece no radar e foi confirmado por imagem óptica sem nuvens, e um falso positivo explicado.</dd>
+      <dt>12. Continuidade</dt><dd>Escalar para a Amazônia Legal e o Cerrado, com alertas.</dd>
+    </dl>
+  </section>
+
+  <section class="cartao" id="p9" style="margin-top:1rem">
+    <span class="selo">3º lugar · 4,18</span>
+    <h2 style="margin-top:.4rem">🌎 EarthChange Explorer</h2>
+    <dl class="ficha">
+      <dt>1. Nome</dt><dd>EarthChange Explorer – atlas interativo de mudanças terrestres</dd>
+      <dt>2. Problema central</dt><dd>Dados de radar são difíceis de entender para estudantes e para o público.</dd>
+      <dt>3. Justificativa</dt><dd>Alta visualização, alta escalabilidade e site estático de baixo risco técnico.</dd>
+      <dt>4. Diferencial</dt><dd>Histórias guiadas em português que separam “o que o radar mostra” de “o que precisa ser confirmado”.</dd>
+      <dt>5. MVP</dt><dd>Mapa com 3 regiões (Pantanal, Amazônia, Maceió), comparação antes/depois, glossário e quiz.</dd>
+      <dt>6. Tecnologias</dt><dd>HTML/CSS/JS, Leaflet ou MapLibre, Python para recortar imagens.</dd>
+      <dt>7. Fontes de dados</dt><dd>NISAR GCOV e imagens públicas da missão; Sentinel-1; Sentinel-2 para contexto.</dd>
+      <dt>8. Região</dt><dd>Estudos de caso brasileiros e uma região polar.</dd>
+      <dt>9. Resultados esperados</dt><dd>Atlas publicado no GitHub Pages, utilizável em sala de aula. <i>Resultado esperado.</i></dd>
+      <dt>10. Riscos</dt><dd>Tempo de curadoria das imagens e dos textos.</dd>
+      <dt>11. Como demonstrar</dt><dd>Navegar ao vivo por uma história completa em 60 segundos.</dd>
+      <dt>12. Continuidade</dt><dd>Novas histórias, versão em inglês e parceria com escolas.</dd>
+    </dl>
+  </section>
+
+  <h2>Por que as outras sete ficaram abaixo</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Posição</th><th>Solução</th><th>Motivo principal</th></tr></thead>
+    <tbody>
+      <tr><td>4º</td><td>WetlandPulse (áreas úmidas)</td><td>Muito boa, mas se sobrepõe ao FloodWatch; pode virar uma extensão dele.</td></tr>
+      <tr><td>5º</td><td>FireScar SAR (incêndios)</td><td>O radar sozinho não comprova fogo; depende fortemente de dados ópticos e de focos de calor.</td></tr>
+      <tr><td>6º</td><td>GroundShift (solo)</td><td>Alto impacto, mas InSAR é complexo demais para 48 h sem produtos prontos.</td></tr>
+      <tr><td>7º</td><td>AgroRadar (agricultura)</td><td>Precisa de séries longas e rótulos; baixa originalidade.</td></tr>
+      <tr><td>8º</td><td>CoastLine SAR (costa)</td><td>Maré e resolução limitam a detecção de recuos pequenos.</td></tr>
+      <tr><td>9º</td><td>ChangeAI SAR (IA)</td><td>Escopo grande, exige rótulos e validação extensa.</td></tr>
+      <tr><td>10º</td><td>IceWatch NISAR (geleiras)</td><td>Menor ligação com problemas sociais brasileiros e baixa originalidade.</td></tr>
+    </tbody>
+  </table></div>
+</main>
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>

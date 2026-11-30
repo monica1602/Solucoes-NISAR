@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soluções NISAR – Dancing with the SARs (NASA Space Apps 2026)</title>
+  <meta name="description" content="Dez propostas de aplicativos com dados de radar NISAR, comparação, ranking e o MVP SAR FloodWatch.">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">NASA Space Apps Challenge 2026</span><span class="selo">Desafio “Dancing with the SARs”</span><span class="selo ok">Missão NASA-ISRO NISAR</span>
+    <h1>Do radar à decisão: 10 ideias, 3 caminhos e 1 MVP</h1>
+    <p class="sub">Este site organiza a análise do desafio, compara dez propostas de aplicativos com dados de radar de abertura sintética (SAR) e detalha a recomendação inicial: o <b>SAR FloodWatch</b>, monitoramento de inundações no Pantanal.</p>
+    <p><a class="botao" href="floodwatch.html">Explorar a demonstração</a> <a class="botao sec" href="solucoes.html">Ver as 10 soluções</a></p>
+    <div class="indicadores">
+      <div class="indicador"><b>10</b><small>propostas avaliadas</small></div>
+      <div class="indicador"><b>10</b><small>critérios com notas de 1 a 5</small></div>
+      <div class="indicador"><b>3</b><small>caminhos priorizados</small></div>
+      <div class="indicador"><b>48 h</b><small>plano de desenvolvimento do MVP</small></div>
+    </div>
+  </section>
+
+  <h2>Três caminhos que priorizamos</h2>
+  <div class="grade g3">
+    <div class="cartao destaque">
+      <div class="icone">🌊</div>
+      <span class="selo ok">Recomendação inicial</span>
+      <h3>1. SAR FloodWatch</h3>
+      <p>Monitoramento de inundações com foco no Pantanal ou em regiões sujeitas a enchentes. Gera mapas antes e depois, indicadores de áreas inundadas e análises de exposição populacional. Boa opção para um MVP visual.</p>
+      <a href="top3.html#p2">Detalhes</a>
+    </div>
+    <div class="cartao">
+      <div class="icone">🌳</div>
+      <h3>2. ForestPulse SAR</h3>
+      <p>Monitoramento de mudanças florestais com foco na Amazônia. Combina dados de radar, análise temporal e mapas para investigar possíveis alterações na cobertura vegetal, com validação por outras fontes.</p>
+      <a href="top3.html#p1">Detalhes</a>
+    </div>
+    <div class="cartao">
+      <div class="icone">🌎</div>
+      <h3>3. EarthChange Explorer</h3>
+      <p>Atlas interativo de mudanças terrestres, com foco em educação científica e exploração geográfica: várias regiões, visualizações temporais e explicações sobre o que o radar observa.</p>
+      <a href="top3.html#p9">Detalhes</a>
+    </div>
+  </div>
+  <div class="info-box"><b>Por que o FloodWatch?</b> Problema bem definido, aplicação social clara e demonstração visual fácil de entender. A escolha definitiva depende de <b>confirmar a disponibilidade de cenas NISAR comparáveis</b> (mesma órbita, seca e cheia) para a região e o período escolhidos. Avaliamos as dez alternativas antes de decidir, para não escolher uma proposta apenas pela aparência ou pela complexidade tecnológica.</div>
+
+  <h2>A missão NISAR em resumo</h2>
+  <div class="grade">
+    <div class="cartao"><h3>O que é</h3><p>Satélite de radar conjunto da NASA e da ISRO (Índia), lançado em 30 de julho de 2025. Leva dois radares: banda L (NASA, comprimento de onda ≈ 24 cm) e banda S (ISRO, ≈ 10 cm).</p></div>
+    <div class="cartao"><h3>Como observa</h3><p>Radar ativo: envia micro-ondas e mede o eco. Funciona de dia e de noite e atravessa nuvens. Órbita com repetição de 12 dias e faixa de cerca de 240 km.</p></div>
+    <div class="cartao"><h3>Onde estão os dados</h3><p>Distribuídos gratuitamente pela NASA ASF DAAC (Alaska Satellite Facility), com cadastro Earthdata Login. Produtos L1/L2 em HDF5.</p></div>
+    <div class="cartao"><h3>O que precisa de confirmação</h3><p>Quais datas, modos e polarizações existem sobre o Brasil, e se a banda S cobre a região. Verificar no <a href="https://search.asf.alaska.edu/" target="_blank" rel="noopener">ASF Vertex</a> antes de fechar a região.</p></div>
+  </div>
+
+  <h2>Parte A – Análise do desafio</h2>
+  <p class="sub">Respostas curtas às dez perguntas do prompt. Clique para abrir.</p>
+  <details><summary>1. Quais problemas ambientais o SAR pode monitorar?</summary>
+    <p>Extensão de água e inundações, perda de floresta, deformação do solo (subsidência, terremotos, deslizamentos), dinâmica de geleiras e gelo marinho, ciclo agrícola, áreas úmidas, cicatrizes de incêndio, linha de costa e manguezais.</p></details>
+  <details><summary>2. Por que algumas mudanças são difíceis de ver em imagens comuns?</summary>
+    <p>Nuvens, fumaça e falta de luz bloqueiam sensores ópticos – justamente na estação chuvosa (cheias) ou durante incêndios. Movimentos de centímetros do solo são invisíveis numa foto, e a água sob a copa das árvores não aparece em imagens ópticas.</p></details>
+  <details><summary>3. Vantagens do SAR sobre imagens ópticas</summary>
+    <ul><li>Independe de luz solar e atravessa nuvens.</li><li>É sensível à estrutura (troncos, rugosidade) e à umidade.</li><li>A fase do sinal permite medir deslocamentos (InSAR).</li><li>A banda L penetra mais na vegetação que a banda C.</li><li>Revisita regular cria séries temporais consistentes.</li></ul></details>
+  <details><summary>4. Como o monitoramento ajuda comunidades e autoridades?</summary>
+    <p>Mapas de áreas alagadas para evacuação e logística, alertas de desmatamento para fiscalização, mapas de subsidência para defesa civil, registros históricos para planejamento e seguros.</p></details>
+  <details><summary>5. Dificuldades de interpretação</summary>
+    <p>Speckle (granulado), distorções geométricas (sombra, encurtamento e inversão em relevo), efeito do ângulo de visada, umidade e vento alterando o brilho, dupla reflexão em cidades e matas alagadas, arquivos grandes e formatos técnicos (HDF5).</p></details>
+  <details><summary>6. Como tornar dados complexos compreensíveis?</summary>
+    <p>Comparação antes/depois com controle deslizante, cores com legenda simples, indicadores em km² e %, textos curtos sobre “o que o radar viu” e “o que ainda precisa ser confirmado”, e níveis de confiança visíveis.</p></details>
+  <details><summary>7. Problemas que um app interativo resolve</summary>
+    <p>Acesso sem programar, triagem rápida de áreas prioritárias, comunicação com o público, relatórios prontos e exploração educativa.</p></details>
+  <details><summary>8. Quem se beneficia?</summary>
+    <p>Defesa Civil, prefeituras, órgãos ambientais (IBAMA, ICMBio, secretarias estaduais), comunidades ribeirinhas e indígenas, produtores rurais, pesquisadores, jornalistas, professores e estudantes.</p></details>
+  <details><summary>9. Limitações e riscos de interpretação errada</summary>
+    <p>Uma mudança no brilho do radar não identifica sozinha a causa: chuva, vento, colheita, fogo ou inundação podem produzir sinais parecidos. Resultados precisam de validação com dados independentes (ópticos, campo, estações). Classificações automáticas devem trazer incerteza.</p></details>
+  <details><summary>10. Contribuição do NISAR em escala global</summary>
+    <p>Cobertura sistemática de quase toda a superfície terrestre e gelada com repetição de 12 dias em banda L, dados abertos e produtos padronizados – base para séries temporais globais de ecossistemas, gelo e deformação.</p></details>
+
+  <h3>O que o radar observa diretamente × o que exige processamento ou validação</h3>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Diretamente observável (intensidade/fase)</th><th>Exige processamento especializado</th><th>Exige validação ou dados complementares</th></tr></thead>
+    <tbody>
+      <tr><td>Água aberta lisa (escura)</td><td>Mapa de inundação com remoção de sombras (DEM/HAND)</td><td>População e infraestrutura afetadas</td></tr>
+      <tr><td>Mudança de brilho entre datas</td><td>Razão log e limiar estatístico, filtro de speckle</td><td>Causa da mudança (desmate, fogo, colheita)</td></tr>
+      <tr><td>Diferença de fase entre passagens</td><td>Interferometria (coerência, desdobramento, atmosfera)</td><td>Deslocamento vertical real, risco geotécnico</td></tr>
+      <tr><td>Brilho forte por dupla reflexão</td><td>Classificação HH/HV de mata alagada</td><td>Confirmação em campo ou óptico</td></tr>
+    </tbody>
+  </table></div>
+</main>
+<script type="module" src="js/layout.js"></script>
+</body>
+</html>
