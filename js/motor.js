@@ -165,7 +165,7 @@ export function estatisticas(antes, depois, km2PorPixel, populacao) {
     areaDepois: d * km2PorPixel,
     novaAgua: nova * km2PorPixel,
     recuo: recuo * km2PorPixel,
-    variacaoPct: a === 0 ? 0 : ((d - a) / a) * 100,
+    variacaoPct: a === 0 ? (d === 0 ? 0 : null) : ((d - a) / a) * 100,
     areaTotal: antes.length * km2PorPixel,
     populacaoExposta: Math.round(pessoas),
   };

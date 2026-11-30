@@ -25,10 +25,11 @@ function pintar(canvas, db, mascara, outra, ehDepois) {
     let g = Math.max(0, Math.min(255, ((db[i] + 26) / 26) * 255));
     let r = g, gg = g, b = g;
     if (mostrar) {
-      if (mascara[i] && outra[i]) [r, gg, b] = [59, 130, 246];
-      else if (mascara[i] && ehDepois) [r, gg, b] = [249, 115, 22];
-      else if (!mascara[i] && outra[i] && ehDepois) [r, gg, b] = [34, 197, 94];
-      else if (mascara[i]) [r, gg, b] = [59, 130, 246];
+      const seca = ehDepois ? outra[i] : mascara[i];
+      const cheia = ehDepois ? mascara[i] : outra[i];
+      if (seca && cheia) [r, gg, b] = [59, 130, 246];
+      else if (cheia && ehDepois) [r, gg, b] = [249, 115, 22];
+      else if (seca) [r, gg, b] = [34, 197, 94];
     }
     const k = i * 4;
     img.data[k] = r; img.data[k + 1] = gg; img.data[k + 2] = b; img.data[k + 3] = 255;
@@ -65,7 +66,7 @@ function atualizar() {
   $('v-nivel').textContent = fmt(Number($('nivel').value), 1);
   const mSeca = m.mascaraAgua(dbSeca, limiar);
   const mCheia = m.mascaraAgua(dbCheia, limiar);
-  pintar($('cv-antes'), dbSeca, mSeca, mSeca, false);
+  pintar($('cv-antes'), dbSeca, mSeca, mCheia, false);
   pintar($('cv-depois'), dbCheia, mCheia, mSeca, true);
   histograma(limiar);
   const e = m.estatisticas(mSeca, mCheia, KM2, regiao.populacao);
@@ -75,7 +76,7 @@ function atualizar() {
     [fmt(e.areaAntes) + ' km²', 'água na estiagem'],
     [fmt(e.areaDepois) + ' km²', 'água na cheia'],
     [fmt(e.novaAgua) + ' km²', 'nova área inundada'],
-    [(e.variacaoPct >= 0 ? '+' : '') + fmt(e.variacaoPct) + '%', 'variação da área de água'],
+    [e.variacaoPct === null ? 'n/d' : (e.variacaoPct >= 0 ? '+' : '') + fmt(e.variacaoPct) + '%', e.variacaoPct === null ? 'variação (sem água na estiagem)' : 'variação da área de água'],
     [fmt(e.populacaoExposta), 'pessoas em área nova inundada (fictício)'],
     [fmt(c.precisao * 100) + '%', 'precisão (pixels marcados que eram água)'],
     [fmt(c.revocacao * 100) + '%', 'revocação (água real encontrada)'],

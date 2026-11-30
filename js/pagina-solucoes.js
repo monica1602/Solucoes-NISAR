@@ -5,6 +5,7 @@ const posicao = new Map(ranking(SOLUCOES).map((s, i) => [s.id, i + 1]));
 const lista = document.getElementById('lista');
 const filtros = document.getElementById('filtros');
 const modal = document.getElementById('modal');
+let ultimoFoco = null;
 const ficha = document.getElementById('ficha');
 let tema = 'todos';
 
@@ -33,7 +34,7 @@ function desenharLista() {
     .join('');
 }
 
-function abrir(id) {
+function abrir(id, origem = document.activeElement) {
   const s = SOLUCOES.find((x) => x.id === id);
   ficha.innerHTML = `
     <span class="selo">Solução ${s.id}</span><span class="selo">${posicao.get(s.id)}º no ranking</span>
@@ -71,12 +72,18 @@ function abrir(id) {
       <dt>Se não houver dados NISAR</dt><dd>${s.mvp.alternativa}</dd>
       <dt>Critério de conclusão</dt><dd>App abre, mostra o mapa com as duas datas, calcula o indicador principal, explica o método e as limitações, e o código está público com instruções de execução.</dd>
     </dl>`;
+  ultimoFoco = origem;
+  for (const el of document.body.children) if (el !== modal) el.inert = true;
   modal.classList.add('aberto');
+  document.getElementById('fechar').focus();
   history.replaceState(null, '', `#s${id}`);
 }
 
 function fechar() {
+  if (!modal.classList.contains('aberto')) return;
   modal.classList.remove('aberto');
+  for (const el of document.body.children) el.inert = false;
+  if (ultimoFoco) ultimoFoco.focus();
   history.replaceState(null, '', location.pathname);
 }
 
@@ -89,7 +96,7 @@ filtros.addEventListener('click', (e) => {
 });
 lista.addEventListener('click', (e) => {
   const b = e.target.closest('button[data-id]');
-  if (b) abrir(Number(b.dataset.id));
+  if (b) abrir(Number(b.dataset.id), b);
 });
 document.getElementById('fechar').addEventListener('click', fechar);
 modal.addEventListener('click', (e) => e.target === modal && fechar());
