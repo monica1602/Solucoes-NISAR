@@ -73,3 +73,9 @@ test('Otsu separa água (-22 dB) de terra (-7 dB)', () => {
 test('histograma conta valores dentro do intervalo', () => {
   assert.deepEqual(m.histograma([0, 1, 2, 3, 10], 0, 4, 4), [1, 1, 1, 1]);
 });
+
+test('variação percentual é indefinida quando não há água na estiagem', () => {
+  const e = m.estatisticas([0, 0], [1, 0], 1);
+  assert.equal(e.variacaoPct, null);
+  assert.equal(m.estatisticas([0, 0], [0, 0], 1).variacaoPct, 0);
+});
