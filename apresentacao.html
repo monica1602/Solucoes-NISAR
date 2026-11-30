@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apresentação – SAR FloodWatch</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <h1>Parte J – Apresentação do SAR FloodWatch</h1>
+  <p class="sub">10 slides para o NASA Space Apps. Use as setas do teclado ou os botões. Os números do slide 7 são da <b>demonstração simulada</b> e estão identificados como tal.</p>
+  <div class="slides" id="slides" tabindex="0" aria-roledescription="apresentação">
+    <section class="slide"><p class="num">1 / 10</p><h2>🌊 SAR FloodWatch</h2><p style="font-size:1.3rem">“Ver a água mesmo quando o céu está fechado.”</p><p>Monitoramento de inundações no Pantanal com o radar NASA-ISRO NISAR.</p></section>
+    <section class="slide"><p class="num">2 / 10</p><h2>O problema</h2><ul><li>O Pantanal é uma das maiores planícies alagáveis do mundo: cheias e secas mudam a vida de ribeirinhos, a pecuária, a navegação e a fauna.</li><li>Na estação das chuvas, as nuvens bloqueiam os satélites ópticos – justamente quando a informação é mais necessária.</li><li>Defesa Civil e prefeituras precisam saber onde está a água e quem está exposto.</li></ul></section>
+    <section class="slide"><p class="num">3 / 10</p><h2>A solução</h2><p>Um aplicativo que compara duas datas de radar (estiagem × cheia), mapeia a água, calcula a área inundada e estima a população exposta, com linguagem simples e avisos de incerteza.</p></section>
+    <section class="slide"><p class="num">4 / 10</p><h2>Como funciona</h2><ol><li>Busca de cenas NISAR GCOV no ASF (mesma órbita)</li><li>Recorte, conversão para dB e filtro de speckle</li><li>Limiar de água (Otsu) + remoção de sombras com DEM</li><li>Diferença entre as máscaras → nova área inundada</li><li>Cruzamento com população e mapa interativo</li></ol></section>
+    <section class="slide"><p class="num">5 / 10</p><h2>Tecnologias</h2><p><b>Dados:</b> NISAR (banda L), Sentinel-1 e OPERA DSWx-S1 como plano B, Copernicus DEM, IBGE/WorldPop, OpenStreetMap, ANA.</p><p><b>Código aberto:</b> Python, rasterio, xarray, scikit-image, GeoPandas, Streamlit, Leaflet, Plotly.</p></section>
+    <section class="slide"><p class="num">6 / 10</p><h2>Demonstração</h2><p>Comparador antes/depois, limiar ajustável com histograma, indicadores em km² e %, e a classe “possível mata alagada”.</p><p><a class="botao" href="floodwatch.html">Abrir a demonstração</a></p></section>
+    <section class="slide"><p class="num">7 / 10</p><h2>Resultados</h2><div class="aviso-box">Demonstração simulada: ainda não há resultados com cenas NISAR reais.</div><ul><li>O método calcula área antes, depois, nova água e variação.</li><li>A simulação mostra um limite real do método: a mata alagada aparece clara e o limiar simples não a detecta (revocação abaixo de 100%).</li><li>Resultado esperado com dados reais: mapa validado com DSWx-S1 e régua de Ladário.</li></ul></section>
+    <section class="slide"><p class="num">8 / 10</p><h2>Impacto</h2><ul><li><b>Social:</b> apoio a evacuação, abastecimento e planejamento.</li><li><b>Ambiental:</b> registro da dinâmica das águas do Pantanal.</li><li><b>Científico:</b> método aberto e reproduzível com dados NISAR.</li></ul></section>
+    <section class="slide"><p class="num">9 / 10</p><h2>Próximos passos</h2><ul><li>Série temporal automática a cada nova passagem</li><li>Classe de mata alagada com HH/HV</li><li>Novas bacias (Rio Grande do Sul, várzeas amazônicas)</li><li>Alertas e relatórios para a Defesa Civil</li></ul></section>
+    <section class="slide"><p class="num">10 / 10</p><h2>Conclusão</h2><p style="font-size:1.25rem">O radar enxerga através das nuvens. O SAR FloodWatch transforma esse sinal em mapas e números que qualquer pessoa entende – e mostra com honestidade o que ainda precisa ser confirmado.</p></section>
+  </div>
+  <div class="nav-slides"><button class="botao sec" id="ant" aria-label="Slide anterior">◀</button><div class="pontos" id="pontos"></div><button class="botao sec" id="prox" aria-label="Próximo slide">▶</button></div>
+
+  <h2>Roteiro oral (≈ 3 minutos)</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Tempo</th><th>Slide</th><th>Fala</th></tr></thead>
+    <tbody>
+      <tr><td>0:00–0:15</td><td>1</td><td>“Olá! Somos o SAR FloodWatch. Nosso objetivo é ver a água mesmo quando o céu está fechado.”</td></tr>
+      <tr><td>0:15–0:40</td><td>2</td><td>“No Pantanal, cheias e secas mudam tudo: a vida das comunidades, a pecuária, a navegação. E na época das chuvas as nuvens escondem o chão dos satélites comuns.”</td></tr>
+      <tr><td>0:40–1:00</td><td>3</td><td>“Nós usamos o radar do NISAR, que atravessa nuvens, para comparar a seca com a cheia e mostrar onde a água avançou e quem pode ser afetado.”</td></tr>
+      <tr><td>1:00–1:30</td><td>4–5</td><td>“A água parada é lisa e aparece escura no radar. Separamos esses pixels com um limiar automático, removemos sombras de relevo e comparamos as duas datas. Tudo com Python e ferramentas abertas.”</td></tr>
+      <tr><td>1:30–2:10</td><td>6–7</td><td>“Aqui está a demonstração. Arrastando o controle, vemos a cheia; em laranja, a nova área inundada. Atenção: estes dados são simulados. E eles mostram um limite importante – a mata alagada brilha no radar e precisa de tratamento próprio.”</td></tr>
+      <tr><td>2:10–2:35</td><td>8</td><td>“Isso ajuda a Defesa Civil a planejar, registra a dinâmica do Pantanal e cria um método aberto que qualquer pessoa pode repetir.”</td></tr>
+      <tr><td>2:35–2:50</td><td>9</td><td>“Próximos passos: série automática, mata alagada, novas regiões e alertas.”</td></tr>
+      <tr><td>2:50–3:00</td><td>10</td><td>“O radar enxerga através das nuvens. Nós transformamos isso em informação útil. Obrigado!”</td></tr>
+    </tbody>
+  </table></div>
+</main>
+<script type="module" src="js/layout.js"></script>
+<script type="module">
+  const slides = [...document.querySelectorAll('.slide')];
+  const pontos = document.getElementById('pontos');
+  let atual = Math.max(0, Math.min(slides.length - 1, Number(location.hash.slice(1)) - 1 || 0));
+  pontos.innerHTML = slides.map((_, i) => `<button aria-label="Ir para o slide ${i + 1}" data-i="${i}"></button>`).join('');
+  function mostrar(i) {
+    atual = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('ativo', k === atual));
+    [...pontos.children].forEach((b, k) => b.classList.toggle('ativo', k === atual));
+    history.replaceState(null, '', `#${atual + 1}`);
+  }
+  document.getElementById('ant').onclick = () => mostrar(atual - 1);
+  document.getElementById('prox').onclick = () => mostrar(atual + 1);
+  pontos.onclick = (e) => e.target.dataset.i && mostrar(Number(e.target.dataset.i));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') mostrar(atual + 1);
+    if (e.key === 'ArrowLeft') mostrar(atual - 1);
+  });
+  mostrar(atual);
+</script>
+</body>
+</html>

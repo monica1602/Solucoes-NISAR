@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAR FloodWatch – Soluções NISAR</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <span class="selo ok">Proposta recomendada</span>
+  <h1>🌊 SAR FloodWatch</h1>
+  <p class="sub">Monitoramento de inundações com radar, com foco no Pantanal. Abaixo: uma demonstração interativa do método, o MVP, o plano de 48 horas e a estrutura do repositório.</p>
+
+  <div class="aviso-box"><b>Demonstração simulada.</b> As imagens abaixo são geradas no navegador com uma região fictícia e valores típicos de retroespalhamento em banda L. <b>Não são observações NISAR</b> nem resultados reais. Servem para mostrar como o método funciona e quais erros ele pode cometer.</div>
+
+  <h2>Demonstração: seca × cheia</h2>
+  <div class="demo">
+    <div>
+      <div class="comparador" id="comparador" aria-label="Comparação antes e depois; arraste para comparar">
+        <canvas id="cv-antes" width="120" height="80"></canvas>
+        <canvas id="cv-depois" class="depois" width="120" height="80"></canvas>
+        <div class="linha" id="linha"></div>
+        <span class="rot e">Estiagem (antes)</span><span class="rot d">Cheia (depois)</span>
+      </div>
+      <input type="range" id="corte" min="0" max="100" value="50" aria-label="Posição do comparador">
+      <div class="legenda">
+        <span><i style="background:#3b82f6"></i>Água nas duas datas</span>
+        <span><i style="background:#f97316"></i>Nova área inundada</span>
+        <span><i style="background:#22c55e"></i>Água que recuou</span>
+        <span><i style="background:#000;border:1px solid #555"></i>Radar escuro = superfície lisa</span>
+        <span><i style="background:#fff"></i>Radar claro = rugoso ou dupla reflexão</span>
+      </div>
+      <div class="indicadores" id="indicadores"></div>
+    </div>
+    <div class="cartao">
+      <h3 style="margin-top:0">Controles</h3>
+      <div class="controle"><label for="nivel">Nível da cheia <b id="v-nivel"></b></label><input type="range" id="nivel" min="2" max="5.5" step="0.1" value="4"></div>
+      <div class="controle"><label for="limiar">Limiar de água (dB) <b id="v-limiar"></b></label><input type="range" id="limiar" min="-26" max="-6" step="0.5" value="-16"></div>
+      <p><button class="botao sec" id="otsu">Calcular limiar automático (Otsu)</button></p>
+      <p><label><input type="checkbox" id="filtro" checked> Filtro de speckle (média 3×3)</label><br>
+        <label><input type="checkbox" id="mascara" checked> Mostrar máscaras de água</label></p>
+      <p><button class="botao sec" id="nova">Gerar outra cena</button></p>
+      <h3>Histograma da cena “depois”</h3>
+      <canvas id="hist" width="320" height="140" style="width:100%;background:#08101b;border-radius:8px"></canvas>
+      <p><small>O vale entre os dois picos separa água (esquerda, ≈ −22 dB) de terra e vegetação (direita).</small></p>
+    </div>
+  </div>
+  <div class="info-box"><b>Observe:</b> com o limiar simples, a <b>mata alagada</b> não entra na máscara, porque aparece <i>clara</i> (dupla reflexão em banda L), não escura. A “revocação” mostra quanto da água real o método encontrou. Por isso o MVP trata a mata alagada como uma classe à parte, com aviso de incerteza.</div>
+
+  <h2>Parte E – MVP do FloodWatch</h2>
+  <div class="grade">
+    <div class="cartao"><h3>1. Indispensável</h3><ul><li>Recorte do Pantanal (≈ 100 × 100 km)</li><li>2 cenas da mesma órbita: estiagem e cheia</li><li>Máscara de água por limiar</li><li>Área (km²) e variação (%)</li><li>Mapa antes/depois</li><li>Explicação científica e limitações</li></ul></div>
+    <div class="cartao"><h3>2. Opcional</h3><ul><li>População exposta (IBGE/WorldPop)</li><li>Classe “possível mata alagada”</li><li>Série temporal com várias datas</li><li>Relatório PDF para a Defesa Civil</li></ul></div>
+    <div class="cartao"><h3>3. Dados mínimos</h3><p>2 cenas NISAR GCOV (HH) ou Sentinel-1 RTC (VV/VH) + Copernicus DEM 30 m.</p><h3>4. Bibliotecas</h3><p>rasterio, xarray, numpy, scikit-image, geopandas, streamlit, folium, plotly.</p></div>
+    <div class="cartao"><h3>7. Critérios de conclusão</h3><ul><li>App abre sem erro com um comando</li><li>Mapa com duas datas e controle deslizante</li><li>Indicadores calculados pelo código</li><li>Comparação com uma fonte independente</li><li>README com instruções e limitações</li></ul></div>
+    <div class="cartao"><h3>8. Se não houver NISAR</h3><p>Usar Sentinel-1 RTC e o produto OPERA DSWx-S1 (água superficial, NASA/JPL) para o Pantanal, ou o evento do Rio Grande do Sul (maio de 2024), informando claramente a origem dos dados.</p></div>
+  </div>
+
+  <h3>5. Estrutura de arquivos do repositório do MVP</h3>
+  <pre><code>sar-floodwatch/
+├── README.md              # objetivo, instalação, execução, dados, limitações
+├── LICENSE                # MIT
+├── requirements.txt
+├── config/
+│   └── exemplo.yaml       # área de interesse, datas, limiar
+├── data/                  # (fora do git) cenas baixadas e resultados
+├── processing/
+│   ├── baixar.py          # busca no ASF (asf_search / earthaccess)
+│   ├── preparar.py        # recorte, dB, filtro de speckle
+│   └── detectar.py        # limiar, máscaras, estatísticas → JSON
+├── app/
+│   └── streamlit_app.py   # mapa, comparação, dashboard
+├── notebooks/
+│   └── 01_exploracao.ipynb
+├── tests/
+│   └── test_detectar.py
+└── docs/
+    ├── metodologia.md
+    └── fontes.md</code></pre>
+  <p class="sub">Para reproduzir: <code>pip install -r requirements.txt</code> → <code>python processing/baixar.py config/exemplo.yaml</code> → <code>python processing/detectar.py</code> → <code>streamlit run app/streamlit_app.py</code>. As datas, o limiar e a área ficam no arquivo de configuração, e os resultados são gerados de novo a partir dele.</p>
+
+  <h2>Parte I – Plano de 48 horas</h2>
+  <div class="linha-tempo">
+    <div class="etapa"><h3>Horas 0–6 · Planejamento</h3><p>Definir o problema e a pergunta; escolher o recorte do Pantanal; <b>verificar no ASF Vertex se existem duas cenas comparáveis</b> (seca e cheia); decidir NISAR ou plano B; dividir tarefas.</p></div>
+    <div class="etapa"><h3>Horas 6–16 · Dados</h3><p>Baixar cenas e DEM; recortar; converter para dB; filtrar speckle; histograma exploratório; primeira máscara; checar visualmente com Sentinel-2.</p></div>
+    <div class="etapa"><h3>Horas 16–28 · Desenvolvimento</h3><p>Interface (Streamlit ou site), mapa com camadas, controle antes/depois, indicadores, população exposta.</p></div>
+    <div class="etapa"><h3>Horas 28–38 · Testes</h3><p>Testes do cálculo de área; comparação com DSWx ou régua de Ladário; correção de erros; ajustes visuais; documentação.</p></div>
+    <div class="etapa"><h3>Horas 38–48 · Entrega</h3><p>Slides, vídeo de demonstração, README, revisão final e submissão.</p></div>
+  </div>
+  <div class="grade">
+    <div class="cartao"><h3>Em paralelo</h3><ul><li>Pessoa A: dados e processamento</li><li>Pessoa B: interface e mapa</li><li>Pessoa C: textos, metodologia, slides e vídeo</li></ul></div>
+    <div class="cartao"><h3>Riscos de atraso</h3><ul><li>Cenas NISAR indisponíveis → decidir o plano B até a hora 6</li><li>Downloads grandes → recortar cedo</li><li>Limiar ruim → usar Otsu + ajuste manual</li><li>Excesso de escopo → cortar os opcionais</li></ul></div>
+  </div>
+</main>
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-floodwatch.js"></script>
+</body>
+</html>

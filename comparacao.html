@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comparação e ranking – Soluções NISAR</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<main>
+  <h1>Partes F e G – Comparação e ranking</h1>
+  <p class="sub">Notas de 1 a 5 em dez critérios. A pontuação final é uma média ponderada; ajuste os pesos para ver como o ranking muda.</p>
+  <div class="aviso-box"><b>Fatos × avaliações.</b> As notas são <b>avaliações subjetivas da equipe</b>, baseadas no que se sabe sobre os métodos e as fontes de dados. Fatos verificáveis (por exemplo, que água lisa aparece escura no radar, ou que o DETER é um sistema óptico) estão nas fichas e na página <a href="dados.html">Dados e método</a>. “Complexidade” e “Uso de IA” aparecem na tabela, mas não entram no cálculo (a complexidade já se reflete na viabilidade).</div>
+
+  <h2>Pesos da pontuação</h2>
+  <div class="grade" id="pesos"></div>
+  <p><button class="botao sec" id="restaurar">Restaurar pesos do prompt</button> <span id="soma" class="selo"></span></p>
+
+  <h2>Ranking</h2>
+  <div id="ranking"></div>
+
+  <h2>Tabela comparativa</h2>
+  <div class="tabela-rolagem"><table id="tabela"></table></div>
+
+  <h2>Justificativa das notas</h2>
+  <div class="grade">
+    <div class="cartao"><h3>Adequação ao desafio</h3><p>Nota 5 quando o projeto usa diretamente produtos de mudança de superfície do NISAR (retroespalhamento ou interferometria) e comunica a mudança. Nota 4 quando depende mais de dados complementares.</p></div>
+    <div class="cartao"><h3>Viabilidade técnica</h3><p>Mede se uma equipe pequena entrega em 48 h. Limiar de água e razão log são métodos simples (nota alta); InSAR e IA multiclasse exigem muito processamento (nota baixa).</p></div>
+    <div class="cartao"><h3>Disponibilidade de dados</h3><p>Considera se existe alternativa pública madura (Sentinel-1, OPERA) caso as cenas NISAR não estejam disponíveis. A cobertura NISAR em cada região <b>precisa de confirmação</b>.</p></div>
+    <div class="cartao"><h3>Impacto</h3><p>Média de impacto ambiental e social. Inundação e subsidência afetam pessoas diretamente; geleiras têm impacto ambiental alto, mas menos ligação com comunidades brasileiras.</p></div>
+    <div class="cartao"><h3>Visualização e originalidade</h3><p>Antes/depois de água e floresta é muito visual. Originalidade é menor em temas já cobertos por sistemas como DETER e MapBiomas.</p></div>
+    <div class="cartao"><h3>Escalabilidade</h3><p>Projetos com método reaproveitável em outras regiões (inundação, floresta, atlas) recebem nota 5.</p></div>
+  </div>
+</main>
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-comparacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dados e método – Soluções NISAR</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+<main>
+  <h1>Partes C e D – Dados, metodologia e tecnologias</h1>
+  <p class="sub">Fontes oficiais, fluxo de processamento SAR, uso responsável de IA e regiões brasileiras sugeridas para cada solução.</p>
+  <div class="aviso-box"><b>Precisa de confirmação:</b> datas, modos e polarizações NISAR disponíveis sobre cada região. Consulte o <a href="https://search.asf.alaska.edu/" target="_blank" rel="noopener">ASF Vertex</a> ou o <a href="https://search.earthdata.nasa.gov/" target="_blank" rel="noopener">Earthdata Search</a> antes de fechar a região. Nada neste site afirma que uma cena específica existe.</div>
+
+  <h2>Regiões de estudo</h2>
+  <div id="mapa" role="region" aria-label="Mapa das regiões de estudo"></div>
+
+  <h2>Fontes de dados</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Fonte</th><th>Instituição</th><th>Tipo de dado</th><th>Resolução</th><th>Formato</th><th>Cadastro</th><th>Acesso em Python</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://asf.alaska.edu/" target="_blank" rel="noopener">ASF DAAC</a> (NISAR, Sentinel-1, ALOS)</td><td>NASA / Univ. do Alasca</td><td>SAR: NISAR L1/L2 (RSLC, GCOV, GUNW…), Sentinel-1, OPERA</td><td>NISAR: de alguns metros a dezenas de metros conforme o produto (confirmar na especificação)</td><td>HDF5, GeoTIFF/COG</td><td>Earthdata Login (grátis)</td><td><code>asf_search</code>, <code>earthaccess</code></td></tr>
+      <tr><td><a href="https://nisar.jpl.nasa.gov/" target="_blank" rel="noopener">NISAR (JPL)</a></td><td>NASA/JPL e ISRO</td><td>Descrição da missão, produtos e documentação</td><td>—</td><td>Documentos</td><td>Não</td><td>—</td></tr>
+      <tr><td><a href="https://search.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Earthdata Search</a></td><td>NASA</td><td>Catálogo de todos os DAACs (inclui OPERA DSWx-S1)</td><td>Varia</td><td>Varia</td><td>Earthdata Login</td><td><code>earthaccess</code>, CMR-STAC</td></tr>
+      <tr><td><a href="https://dataspace.copernicus.eu/" target="_blank" rel="noopener">Copernicus Data Space</a></td><td>ESA / União Europeia</td><td>Sentinel-1 (radar banda C) e Sentinel-2 (óptico)</td><td>S1 IW ≈ 5×20 m; S2 10–60 m</td><td>SAFE, COG</td><td>Sim (grátis)</td><td><code>pystac-client</code>, API OData</td></tr>
+      <tr><td><a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener">USGS EarthExplorer</a></td><td>USGS</td><td>Landsat, DEMs</td><td>Landsat 30 m</td><td>GeoTIFF</td><td>Sim</td><td>API M2M</td></tr>
+      <tr><td><a href="https://earthobservatory.nasa.gov/" target="_blank" rel="noopener">NASA Earth Observatory</a></td><td>NASA</td><td>Imagens e histórias de divulgação</td><td>—</td><td>Imagens</td><td>Não</td><td>—</td></tr>
+      <tr><td><a href="https://giovanni.gsfc.nasa.gov/" target="_blank" rel="noopener">NASA Giovanni</a></td><td>NASA GES DISC</td><td>Chuva (GPM IMERG) e variáveis climáticas</td><td>≈ 10 km</td><td>NetCDF, CSV</td><td>Earthdata Login</td><td>Download / OPeNDAP</td></tr>
+      <tr><td><a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a></td><td>NASA</td><td>Focos de calor MODIS/VIIRS</td><td>375 m – 1 km</td><td>CSV, SHP</td><td>Chave grátis para API</td><td><code>requests</code></td></tr>
+      <tr><td><a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener">INPE TerraBrasilis</a></td><td>INPE</td><td>DETER e PRODES (desmatamento)</td><td>Vetorial</td><td>SHP, WFS</td><td>Não</td><td><code>geopandas</code> (WFS)</td></tr>
+      <tr><td><a href="https://brasil.mapbiomas.org/" target="_blank" rel="noopener">MapBiomas</a></td><td>Rede MapBiomas</td><td>Uso do solo, Água, Fogo, Alerta</td><td>30 m</td><td>GeoTIFF</td><td>Para alguns produtos</td><td>Google Earth Engine / download</td></tr>
+      <tr><td><a href="https://www.ibge.gov.br/" target="_blank" rel="noopener">IBGE</a> / <a href="https://www.worldpop.org/" target="_blank" rel="noopener">WorldPop</a></td><td>IBGE / Univ. de Southampton</td><td>População (grade estatística, Censo 2022)</td><td>100 m – 1 km</td><td>GeoTIFF, SHP</td><td>Não</td><td><code>rasterio</code></td></tr>
+      <tr><td><a href="https://www.snirh.gov.br/hidroweb/" target="_blank" rel="noopener">ANA HidroWeb</a></td><td>Agência Nacional de Águas</td><td>Cotas e vazões de rios (ex.: Ladário)</td><td>Pontual, diária</td><td>CSV</td><td>Não</td><td><code>requests</code></td></tr>
+    </tbody>
+  </table></div>
+  <p><small>Resoluções e cobertura dos produtos NISAR variam por modo de aquisição; confirme na documentação oficial do produto antes de citar números.</small></p>
+
+  <h2>Fluxo de processamento SAR</h2>
+  <div class="linha-tempo">
+    <div class="etapa"><h3>1. Aquisição</h3><p>Área de interesse (GeoJSON) → período → busca de cenas da <b>mesma trajetória e direção</b> (ascendente ou descendente) → produto (GCOV para intensidade, GUNW para deformação) → polarização (HH, HV) → download.</p></div>
+    <div class="etapa"><h3>2. Preparação</h3><p>Ler HDF5/COG, conferir metadados, remover valores inválidos, converter potência para dB, filtrar speckle (média, Lee), reprojetar, alinhar as datas e recortar. <b>Não repetir correções</b> já feitas no produto (o GCOV já é geocodificado e corrigido para o terreno).</p></div>
+    <div class="etapa"><h3>3. Análise</h3><p>Diferença ou razão log entre datas, limiares (Otsu), análise HH × HV, indicadores (km², %), anomalias e incerteza.</p></div>
+    <div class="etapa"><h3>4. Validação</h3><p>Comparar com dados independentes (Sentinel-2, DSWx, DETER, régua de rio), medir falsos positivos/negativos, matriz de confusão.</p></div>
+    <div class="etapa"><h3>5. Visualização</h3><p>Mapas temáticos, antes/depois, séries temporais, gráficos e relatórios.</p></div>
+  </div>
+  <pre><code># Exemplo de busca (Python) – nomes de coleção/produto devem ser conferidos no ASF
+import asf_search as asf
+resultados = asf.search(
+    platform="NISAR",
+    intersectsWith="POLYGON((-58 -19,-57 -19,-57 -18,-58 -18,-58 -19))",
+    start="2025-10-01", end="2026-06-30",
+)
+print(len(resultados))</code></pre>
+
+  <h2>Tecnologias por solução (combinação mais simples)</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Solução</th><th>Processamento</th><th>Interface</th></tr></thead>
+    <tbody>
+      <tr><td>FloodWatch, Áreas úmidas, Costa</td><td>rasterio, xarray, scikit-image</td><td>Streamlit + Folium ou site estático com Leaflet</td></tr>
+      <tr><td>ForestPulse, Incêndios, Agro</td><td>xarray, GeoPandas, scikit-learn (opcional)</td><td>Streamlit + Plotly</td></tr>
+      <tr><td>GroundShift, Geleiras</td><td>MintPy / produtos prontos, scikit-image</td><td>Streamlit</td></tr>
+      <tr><td>EarthChange Explorer</td><td>Python para recortes PNG/COG</td><td>HTML/CSS/JS + Leaflet (GitHub Pages)</td></tr>
+      <tr><td>ChangeAI SAR</td><td>scikit-learn (Isolation Forest, Random Forest)</td><td>Streamlit; FastAPI só se necessário</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>IA e análise preditiva – uso responsável</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Aplicação</th><th>Algoritmo</th><th>Rótulos?</th><th>Validação / métrica</th><th>Viável em 48 h?</th></tr></thead>
+    <tbody>
+      <tr><td>Separar água de terra</td><td>Limiar de Otsu (estatística simples)</td><td>Não</td><td>Comparação com DSWx/Sentinel-2; precisão e revocação</td><td>Sim</td></tr>
+      <tr><td>Detecção de anomalias</td><td>Isolation Forest, z-score temporal</td><td>Não</td><td>Inspeção de amostras; taxa de falsos positivos</td><td>Sim</td></tr>
+      <tr><td>Agrupar padrões temporais</td><td>K-Means</td><td>Não</td><td>Silhueta; interpretação</td><td>Sim</td></tr>
+      <tr><td>Classificar tipo de mudança</td><td>Random Forest</td><td>Sim (MapBiomas, PRODES)</td><td>Validação cruzada espacial; F1</td><td>Parcial</td></tr>
+      <tr><td>Segmentação de imagens</td><td>U-Net (PyTorch)</td><td>Sim, muitos</td><td>IoU</td><td>Não</td></tr>
+      <tr><td>Explicar indicadores</td><td>Textos gerados a partir de regras</td><td>Não</td><td>Revisão humana</td><td>Sim</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub">Regra: não usar modelo complexo quando um método estatístico simples basta, e nunca apresentar previsões como fatos observados.</p>
+
+  <h2>Glossário</h2>
+  <dl class="ficha">
+    <dt>SAR</dt><dd>Radar de abertura sintética: gera imagens a partir do eco de micro-ondas enviadas pelo próprio satélite.</dd>
+    <dt>Retroespalhamento (σ⁰, γ⁰)</dt><dd>Quanto do sinal volta ao satélite. Em dB: valores baixos = superfície lisa (água); altos = rugosa ou com dupla reflexão.</dd>
+    <dt>Polarização</dt><dd>Orientação da onda: HH (envia e recebe horizontal), HV (envia horizontal, recebe vertical – sensível a volume, como copas).</dd>
+    <dt>Speckle</dt><dd>Granulado natural das imagens de radar; reduzido com filtros.</dd>
+    <dt>Dupla reflexão</dt><dd>O sinal bate na água e num tronco (ou parede) e volta forte ao satélite – mata alagada e cidades ficam claras.</dd>
+    <dt>InSAR</dt><dd>Interferometria: compara a fase de duas passagens para medir deslocamentos de centímetros.</dd>
+    <dt>Coerência</dt><dd>Quão parecido o sinal ficou entre duas datas (0 a 1); baixa coerência = medida de InSAR pouco confiável.</dd>
+    <dt>GCOV / GUNW</dt><dd>Produtos NISAR nível 2: retroespalhamento geocodificado / interferograma desdobrado geocodificado.</dd>
+    <dt>HAND</dt><dd>Altura acima da drenagem mais próxima; ajuda a descartar “água” em encostas.</dd>
+  </dl>
+</main>
+<script type="module" src="js/layout.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="module" src="js/pagina-dados.js"></script>
+</body>
+</html>
