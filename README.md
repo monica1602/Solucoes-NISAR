@@ -6,8 +6,20 @@ Site que organiza **dez propostas de aplicativos** com dados do radar **NASA-ISR
 
 > **Aviso:** a demonstração do FloodWatch usa uma **região fictícia e dados simulados**. Os números mostrados no site **não são observações NISAR** nem resultados reais. A disponibilidade de cenas NISAR para cada região e data **ainda precisa ser confirmada**.
 
+## Apresentação do site
+
+Apresentação de 20 slides que explica cada página do site, com fotos do site publicado.
+
+- [Abrir em PDF](docs/apresentacao/Apresentacao-Site-Solucoes-NISAR.pdf)
+- [Baixar em PowerPoint (.pptx)](docs/apresentacao/Apresentacao-Site-Solucoes-NISAR.pptx)
+
+| Capa | Demonstração | Ranking |
+|---|---|---|
+| ![Capa da apresentação](docs/apresentacao/slide-01.png) | ![Slide da demonstração do SAR FloodWatch](docs/apresentacao/slide-11.png) | ![Slide de comparação e ranking](docs/apresentacao/slide-08.png) |
+
 ## Sumário
 
+- [Apresentação do site](#apresentação-do-site)
 - [O desafio](#o-desafio)
 - [Por que radar (SAR)](#por-que-radar-sar)
 - [Páginas do site](#páginas-do-site)
@@ -180,6 +192,7 @@ Solucoes-NISAR/
 │   ├── layout.js         # menu e rodapé comuns
 │   └── pagina-*.js       # código de cada página
 ├── tests/motor.test.mjs  # testes do motor
+├── docs/apresentacao/    # slides do site (PDF e PowerPoint)
 ├── package.json
 ├── .nojekyll             # GitHub Pages sem Jekyll
 └── LICENSE
