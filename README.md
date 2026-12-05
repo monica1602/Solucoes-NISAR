@@ -17,9 +17,18 @@ Apresentação de 20 slides que explica cada página do site, com fotos do site 
 |---|---|---|
 | ![Capa da apresentação](docs/apresentacao/slide-01.png) | ![Slide da demonstração do SAR FloodWatch](docs/apresentacao/slide-11.png) | ![Slide de comparação e ranking](docs/apresentacao/slide-08.png) |
 
+## Vídeo do site
+
+Vídeo narrado de 2 min 15 s que percorre as páginas do site.
+
+[![Vídeo do site Soluções NISAR](docs/video/capa-video.png)](docs/video/Video-Site-Solucoes-NISAR.mp4)
+
+[Assistir ou baixar o vídeo (MP4)](docs/video/Video-Site-Solucoes-NISAR.mp4)
+
 ## Sumário
 
 - [Apresentação do site](#apresentação-do-site)
+- [Vídeo do site](#vídeo-do-site)
 - [O desafio](#o-desafio)
 - [Por que radar (SAR)](#por-que-radar-sar)
 - [Páginas do site](#páginas-do-site)
@@ -193,6 +202,7 @@ Solucoes-NISAR/
 │   └── pagina-*.js       # código de cada página
 ├── tests/motor.test.mjs  # testes do motor
 ├── docs/apresentacao/    # slides do site (PDF e PowerPoint)
+├── docs/video/           # vídeo narrado do site (MP4)
 ├── package.json
 ├── .nojekyll             # GitHub Pages sem Jekyll
 └── LICENSE
